@@ -1,0 +1,65 @@
+syntax = "proto3";
+
+package agennext.checks.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/AGenNext/Agent-Checks/gen/go/agennext/checks/v1;checksv1";
+
+enum ConformanceStatus {
+  CONFORMANCE_STATUS_UNSPECIFIED = 0;
+  CONFORMANCE_STATUS_PASS = 1;
+  CONFORMANCE_STATUS_FAIL = 2;
+  CONFORMANCE_STATUS_WARN = 3;
+  CONFORMANCE_STATUS_BLOCKED = 4;
+  CONFORMANCE_STATUS_NOT_APPLICABLE = 5;
+}
+
+enum ConformanceSeverity {
+  CONFORMANCE_SEVERITY_UNSPECIFIED = 0;
+  CONFORMANCE_SEVERITY_LOW = 1;
+  CONFORMANCE_SEVERITY_MEDIUM = 2;
+  CONFORMANCE_SEVERITY_HIGH = 3;
+  CONFORMANCE_SEVERITY_CRITICAL = 4;
+}
+
+message ConformanceRule {
+  string id = 1;
+  string name = 2;
+  string scope = 3;
+  ConformanceSeverity severity = 4;
+  repeated string required_paths = 5;
+  repeated string forbidden_paths = 6;
+  repeated string required_checks = 7;
+  repeated string constraints = 8;
+}
+
+message ConformanceCheckRequest {
+  string id = 1;
+  string repository = 2;
+  string ref = 3;
+  repeated string rule_ids = 4;
+  google.protobuf.Timestamp requested_at = 5;
+}
+
+message ConformanceCheckResult {
+  string id = 1;
+  string request_id = 2;
+  string repository = 3;
+  string ref = 4;
+  string rule_id = 5;
+  ConformanceStatus status = 6;
+  ConformanceSeverity severity = 7;
+  repeated string findings = 8;
+  repeated string evidence_refs = 9;
+  google.protobuf.Timestamp checked_at = 10;
+}
+
+message ConformanceReport {
+  string id = 1;
+  string repository = 2;
+  string ref = 3;
+  repeated ConformanceCheckResult results = 4;
+  ConformanceStatus aggregate_status = 5;
+  google.protobuf.Timestamp reported_at = 6;
+}
