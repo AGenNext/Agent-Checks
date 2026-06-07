@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package agennext.checks.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/AGenNext/Agent-Checks/gen/go/agennext/checks/v1;checksv1";
+
+enum RepositoryConformanceState {
+  REPOSITORY_CONFORMANCE_STATE_UNSPECIFIED = 0;
+  REPOSITORY_CONFORMANCE_STATE_PASS = 1;
+  REPOSITORY_CONFORMANCE_STATE_WARN = 2;
+  REPOSITORY_CONFORMANCE_STATE_FAIL = 3;
+  REPOSITORY_CONFORMANCE_STATE_DRIFT = 4;
+  REPOSITORY_CONFORMANCE_STATE_BLOCKED = 5;
+}
+
+message RepositoryConformanceRow {
+  string repository = 1;
+  string boundary = 2;
+  string owner = 3;
+  bool proto_present = 4;
+  bool buf_present = 5;
+  bool actions_present = 6;
+  bool release_gate_present = 7;
+  bool human_gate_present = 8;
+  bool conformance_report_present = 9;
+  bool drift_detected = 10;
+  RepositoryConformanceState state = 11;
+  repeated string findings = 12;
+  repeated string evidence_refs = 13;
+}
+
+message EcosystemConformanceReport {
+  string id = 1;
+  string name = 2;
+  string version = 3;
+  string organization = 4;
+  repeated RepositoryConformanceRow repositories = 5;
+  RepositoryConformanceState aggregate_state = 6;
+  repeated string required_actions = 7;
+  repeated string evidence_refs = 8;
+  google.protobuf.Timestamp generated_at = 9;
+}
